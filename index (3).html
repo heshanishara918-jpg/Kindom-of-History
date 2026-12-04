@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a1427">
+<title>Kingdom of History | Hashan Daluwaththa</title>
+<style>
+:root{--bg:#091326;--navy:#101f39;--panel:#142744;--gold:#e6bd69;--gold2:#f6dfa5;--cream:#fff8e9;--muted:#c0cada;--line:#344968}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--cream);font-family:system-ui,"Noto Sans Sinhala",sans-serif;line-height:1.7}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+header{position:sticky;top:0;z-index:20;background:#091326ed;backdrop-filter:blur(12px);border-bottom:1px solid #344968}
+.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.logo{font-weight:950;letter-spacing:1.6px;color:var(--gold);font-size:15px}.logo small{display:block;color:var(--muted);font-size:10px;letter-spacing:1px}
+nav{display:flex;gap:5px;flex-wrap:wrap}nav a{padding:8px 10px;border-radius:9px;font-size:13px;color:#f5ecd9}nav a:hover{background:#1e3455;color:var(--gold)}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--gold2),#c99339);color:#111c30;padding:11px 18px;border:0;border-radius:11px;font-weight:850;cursor:pointer;box-shadow:0 8px 24px #0003}
+.btn.alt{background:#1b3151;color:var(--cream);border:1px solid #526887;box-shadow:none}
+.hero{min-height:600px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:24px;padding:55px 0 48px;position:relative}
+.eyebrow{color:var(--gold);font-size:12px;letter-spacing:4px;font-weight:900}.hero h1{font-size:clamp(38px,6vw,70px);line-height:1.12;margin:15px 0;color:var(--gold2)}.hero p{max-width:600px;color:#d2d9e5;font-size:17px}
+.hero-art{position:relative;min-height:400px;display:grid;place-items:center}
+.sigil{width:min(100%,460px);filter:drop-shadow(0 20px 35px #0009);animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+.hero-art:before{content:"";position:absolute;width:80%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#d5a44b36,transparent 68%)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.section{padding:62px 0;border-top:1px solid #263b58;scroll-margin-top:85px}
+.section-head{text-align:center;max-width:720px;margin:0 auto 30px}.section-head .eyebrow{letter-spacing:3px}.section h2{font-size:clamp(27px,4vw,40px);color:var(--gold2);margin:6px 0}.section-head p,.muted{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.card{background:linear-gradient(160deg,#172c4b,#101e35);border:1px solid #3b5271;border-radius:19px;overflow:hidden;box-shadow:0 15px 35px #0002}
+.card-body{padding:18px}.card h3{color:var(--gold);margin:0 0 7px;font-size:20px}.tag{display:inline-block;color:var(--gold2);border:1px solid #927548;border-radius:30px;padding:2px 10px;font-size:11px;margin-bottom:8px}
+.king-art{height:250px;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#455a78,#182c49 65%,#10203a);position:relative;overflow:hidden}
+.king-art:after{content:"";position:absolute;bottom:0;width:100%;height:42px;background:linear-gradient(transparent,#0b172a)}
+.king-svg{width:190px;height:240px;position:relative;z-index:1;filter:drop-shadow(0 10px 12px #0006)}
+.arm-left{transform-origin:72px 112px;animation:waveLeft 2.8s ease-in-out infinite}
+.arm-right{transform-origin:128px 112px;animation:waveRight 3.4s ease-in-out infinite}
+@keyframes waveLeft{0%,100%{transform:rotate(0)}50%{transform:rotate(-22deg)}}
+@keyframes waveRight{0%,100%{transform:rotate(0)}50%{transform:rotate(18deg)}}
+.crown-glow{animation:glow 2.5s ease-in-out infinite alternate}@keyframes glow{from{filter:drop-shadow(0 0 2px #f0c76b)}to{filter:drop-shadow(0 0 12px #f0c76b)}}
+.timeline{max-width:760px;margin:auto;border-left:2px solid var(--gold);padding-left:24px}.event{position:relative;padding:0 0 22px}.event:before{content:"";position:absolute;left:-32px;top:9px;width:13px;height:13px;background:var(--gold);border-radius:50%;box-shadow:0 0 0 5px #e6bd6922}.event h3{color:var(--gold);margin:0}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:21px}
+.panel h3{color:var(--gold);margin-top:0}
+.quiz-q{padding:12px 0;border-bottom:1px solid var(--line)}.quiz-q label{display:block;margin:7px 0}.quiz-q input{accent-color:var(--gold)}
+footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:var(--muted);font-size:13px}
+.note{font-size:12px;color:#b6c2d4}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:42px;min-height:auto}.hero-art{min-height:300px}.sigil{max-width:330px}nav{order:3;width:100%;padding-bottom:10px}nav a{font-size:11px;padding:6px}.nav{padding-top:10px}.king-art{height:230px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+ <a class="logo" href="#home">KINGDOM OF HISTORY<small>HASHAN DALUWATHTHA · HISTORY ACADEMY</small></a>
+ <nav><a href="#home">මුල් පිටුව</a><a href="#teacher">ගුරුතුමා</a><a href="#lessons">පාඩම්</a><a href="#kings">පැරණි රජවරු</a><a href="#timeline">කාලරේඛාව</a><a href="#live">Live Class</a></nav>
+</div></header>
+<main>
+<section class="wrap hero" id="home">
+ <div>
+  <div class="eyebrow">DISCOVER OUR HERITAGE · LEARN HISTORY</div>
+  <h1>අතීත උරුමයෙන්<br>අනාගත ජයග්‍රහණයට</h1>
+  <p>ශ්‍රී ලංකාවේ අභිමානවත් ඉතිහාසය, රජවරුන්ගේ යුග, පාඩම් සටහන් සහ විභාග සූදානම — එකම තැනකින්.</p>
+  <div class="actions"><a class="btn" href="#lessons">පාඩම් ආරම්භ කරන්න</a><a class="btn alt" href="#kings">පැරණි රජවරු බලන්න</a></div>
+ </div>
+ <div class="hero-art" aria-label="Sigiriya inspired illustration">
+  <svg class="sigil" viewBox="0 0 500 430" role="img" aria-label="සිගිරියෙන් ආභාසය ලැබූ නිර්මාණාත්මක චිත්‍රය">
+   <defs><linearGradient id="rock" x2="0.8" y2="1"><stop stop-color="#f5d995"/><stop offset=".55" stop-color="#c18a45"/><stop offset="1" stop-color="#67472e"/></linearGradient></defs>
+   <circle cx="250" cy="210" r="180" fill="#d7a94d" opacity=".08"/>
+   <path d="M35 390Q78 320 125 300L155 210 205 175 235 65 275 115 315 140 355 240 410 290 465 390Z" fill="url(#rock)" stroke="#f6dfa5" stroke-width="4"/>
+   <path d="M155 210L235 65 275 115 315 140 355 240 300 215 250 180 195 250Z" fill="#fff0c5" opacity=".28"/>
+   <path d="M175 190h150M160 215h190M145 242h220" stroke="#704c2c" stroke-width="5" opacity=".55"/>
+   <path d="M15 392Q110 360 210 390T485 390" fill="none" stroke="#d8ad59" stroke-width="7"/>
+   <g fill="#244b3c"><path d="M48 388q-18-78 15-112 34 44 14 112"/><path d="M425 388q-14-83 19-119 34 48 13 119"/></g>
+   <g fill="#d9b66c"><circle cx="250" cy="35" r="8"/><path d="M250 10v15M230 20l12 12M270 20l-12 12" stroke="#d9b66c" stroke-width="4"/></g>
+  </svg>
+ </div>
+</section>
+
+<section class="section" id="teacher"><div class="wrap">
+ <div class="section-head"><div class="eyebrow">YOUR HISTORY GUIDE</div><h2>ගුරුතුමා පිළිබඳව</h2><p>දැනුමෙන් සහ මඟපෙන්වීමෙන් ඉතිහාසය ජයගනිමු.</p></div>
+ <div class="panel" style="max-width:760px;margin:auto;text-align:center"><div style="font-size:52px">👑</div><h3>Hashan Daluwaththa</h3><p>ඉතිහාසය | 10 සහ 11 ශ්‍රේණි</p><p class="muted">ඇඹිලිපිටිය Rich Zone ආයතනය</p><p class="note">ගුරුතුමාගේ ඡායාරූපය සහ සම්පූර්ණ සුදුසුකම් පසුව මෙහි එක් කළ හැක.</p></div>
+</div></section>
+
+<section class="section" id="lessons"><div class="wrap">
+ <div class="section-head"><div class="eyebrow">LEARN WITH CONFIDENCE</div><h2>පාඩම් සහ අධ්‍යයන සම්පත්</h2><p>10 සහ 11 ශ්‍රේණි සඳහා ඉගෙනුම් අංශ.</p></div>
+ <div class="cards">
+  <article class="card"><div class="card-body"><span class="tag">GRADE 10</span><h3>10 ශ්‍රේණිය</h3><p class="muted">පාඩම් සාරාංශ, වැදගත් කරුණු සහ සටහන්.</p><a class="btn alt" href="#live">විස්තර</a></div></article>
+  <article class="card"><div class="card-body"><span class="tag">GRADE 11</span><h3>11 ශ්‍රේණිය</h3><p class="muted">විභාග පුනරීක්ෂණය සහ පාඩම් සටහන්.</p><a class="btn alt" href="#live">විස්තර</a></div></article>
+  <article class="card"><div class="card-body"><span class="tag">PAPERS</span><h3>ප්‍රශ්න පත්‍ර</h3><p class="muted">පසුගිය විභාග ප්‍රශ්න සහ ආදර්ශ ප්‍රශ්න.</p><a class="btn alt" href="#live">විස්තර</a></div></article>
+ </div>
+</div></section>
+
+<section class="section" id="kings"><div class="wrap">
+ <div class="section-head"><div class="eyebrow">LEGENDS OF LANKA</div><h2>පැරණි රජවරු</h2><p>ශ්‍රී ලංකා ඉතිහාසයේ ප්‍රකට රජවරුන් පිළිබඳ කෙටි හැඳින්වීමක්.</p></div>
+ <div class="cards">
+  <article class="card"><div class="king-art">
+   <svg class="king-svg" viewBox="0 0 200 250" role="img" aria-label="දුටුගැමුණු රජුගේ කලාත්මක රූපය">
+    <ellipse cx="100" cy="235" rx="72" ry="10" fill="#081426" opacity=".6"/>
+    <path d="M48 230Q52 150 75 130H125Q148 150 152 230Z" fill="#9c2630" stroke="#e6bd69" stroke-width="5"/>
+    <path d="M77 132L100 158 123 132" fill="none" stroke="#f5d995" stroke-width="5"/>
+    <path d="M76 87Q100 65 124 87L128 130Q100 151 72 130Z" fill="#a96d48"/>
+    <path d="M72 91Q100 42 128 91L119 102H81Z" fill="#332b27"/>
+    <path d="M72 70L100 20 128 70Z" fill="#d9a441" stroke="#ffe4a0" stroke-width="4" class="crown-glow"/>
+    <circle cx="100" cy="38" r="6" fill="#fff0bc"/><path d="M84 105q16 10 32 0" fill="none" stroke="#3d201a" stroke-width="3"/>
+    <g class="arm-left"><path d="M75 145Q42 151 35 184" fill="none" stroke="#a96d48" stroke-width="17" stroke-linecap="round"/><circle cx="34" cy="187" r="10" fill="#a96d48"/></g>
+    <g class="arm-right"><path d="M125 145Q157 151 164 180" fill="none" stroke="#a96d48" stroke-width="17" stroke-linecap="round"/><circle cx="166" cy="184" r="10" fill="#a96d48"/></g>
+    <path d="M85 164h30M81 179h38M78 194h44" stroke="#f0cc72" stroke-width="4"/>
+   </svg>
+  </div><div class="card-body"><span class="tag">අනුරාධපුර යුගය</span><h3>දුටුගැමුණු රජතුමා</h3><p class="muted">එළාර රජු පරාජය කර රට එක්සේසත් කළ රජු ලෙස ඉතිහාසයේ ප්‍රකටය.</p></div></article>
+
+  <article class="card"><div class="king-art">
+   <svg class="king-svg" viewBox="0 0 200 250" role="img" aria-label="වළගම්බා රජුගේ කලාත්මක රූපය">
+    <ellipse cx="100" cy="235" rx="72" ry="10" fill="#081426" opacity=".6"/>
+    <path d="M48 230Q52 150 75 130H125Q148 150 152 230Z" fill="#315b50" stroke="#e6bd69" stroke-width="5"/>
+    <path d="M77 132L100 158 123 132" fill="none" stroke="#f5d995" stroke-width="5"/>
+    <path d="M76 87Q100 65 124 87L128 130Q100 151 72 130Z" fill="#b77c54"/>
+    <path d="M72 91Q100 42 128 91L119 102H81Z" fill="#302720"/>
+    <path d="M70 72Q100 28 130 72L121 88H79Z" fill="#b98539" stroke="#ffe4a0" stroke-width="4" class="crown-glow"/>
+    <circle cx="100" cy="50" r="7" fill="#fff0bc"/><path d="M84 105q16 10 32 0" fill="none" stroke="#3d201a" stroke-width="3"/>
+    <g class="arm-left"><path d="M75 145Q42 151 35 184" fill="none" stroke="#b77c54" stroke-width="17" stroke-linecap="round"/><circle cx="34" cy="187" r="10" fill="#b77c54"/></g>
+    <g class="arm-right"><path d="M125 145Q157 151 164 180" fill="none" stroke="#b77c54" stroke-width="17" stroke-linecap="round"/><circle cx="166" cy="184" r="10" fill="#b77c54"/></g>
+    <path d="M85 164h30M81 179h38M78 194h44" stroke="#f0cc72" stroke-width="4"/>
+   </svg>
+  </div><div class="card-body"><span class="tag">අනුරාධපුර යුගය</span><h3>වළගම්බා රජතුමා</h3><p class="muted">අභියෝග මධ්‍යයේ නැවත රාජ්‍ය බලය ලබාගත් අතර අලුවිහාරය හා ත්‍රිපිටකය ලේඛනගත කිරීමේ සම්ප්‍රදාය සමඟ සම්බන්ධ වේ.</p></div></article>
+
+  <article class="card"><div class="king-art">
+   <svg class="king-svg" viewBox="0 0 200 250" role="img" aria-label="පරාක්‍රමබාහු රජුගේ කලාත්මක රූපය">
+    <ellipse cx="100" cy="235" rx="72" ry="10" fill="#081426" opacity=".6"/>
+    <path d="M48 230Q52 150 75 130H125Q148 150 152 230Z" fill="#6c3e83" stroke="#e6bd69" stroke-width="5"/>
+    <path d="M77 132L100 158 123 132" fill="none" stroke="#f5d995" stroke-width="5"/>
+    <path d="M76 87Q100 65 124 87L128 130Q100 151 72 130Z" fill="#a96d48"/>
+    <path d="M72 91Q100 42 128 91L119 102H81Z" fill="#2e2624"/>
+    <path d="M68 74L82 42 100 20 118 42 132 74Z" fill="#d4a044" stroke="#ffe4a0" stroke-width="4" class="crown-glow"/>
+    <circle cx="100" cy="39" r="6" fill="#fff0bc"/><path d="M84 105q16 10 32 0" fill="none" stroke="#3d201a" stroke-width="3"/>
+    <g class="arm-left"><path d="M75 145Q42 151 35 184" fill="none" stroke="#a96d48" stroke-width="17" stroke-linecap="round"/><circle cx="34" cy="187" r="10" fill="#a96d48"/></g>
+    <g class="arm-right"><path d="M125 145Q157 151 164 180" fill="none" stroke="#a96d48" stroke-width="17" stroke-linecap="round"/><circle cx="166" cy="184" r="10" fill="#a96d48"/></g>
+    <path d="M85 164h30M81 179h38M78 194h44" stroke="#f0cc72" stroke-width="4"/>
+   </svg>
+  </div><div class="card-body"><span class="tag">පොළොන්නරු යුගය</span><h3>පළමුවන පරාක්‍රමබාහු රජතුමා</h3><p class="muted">වාරිමාර්ග සංවර්ධනය සහ පොළොන්නරුවේ ගොඩනැගිලි උරුමය සමඟ ප්‍රකට රජෙකි.</p></div></article>
+
+  <article class="card"><div class="king-art">
+   <svg class="king-svg" viewBox="0 0 200 250" role="img" aria-label="විජයබාහු රජුගේ කලාත්මක රූපය">
+    <ellipse cx="100" cy="235" rx="72" ry="10" fill="#081426" opacity=".6"/>
+    <path d="M48 230Q52 150 75 130H125Q148 150 152 230Z" fill="#28518a" stroke="#e6bd69" stroke-width="5"/>
+    <path d="M77 132L100 158 123 132" fill="none" stroke="#f5d995" stroke-width="5"/>
+    <path d="M76 87Q100 65 124 87L128 130Q100 151 72 130Z" fill="#b77c54"/>
+    <path d="M72 91Q100 42 128 91L119 102H81Z" fill="#302720"/>
+    <path d="M72 73L82 45 100 28 118 45 128 73Z" fill="#c08b39" stroke="#ffe4a0" stroke-width="4" class="crown-glow"/>
+    <circle cx="100" cy="44" r="6" fill="#fff0bc"/><path d="M84 105q16 10 32 0" fill="none" stroke="#3d201a" stroke-width="3"/>
+    <g class="arm-left"><path d="M75 145Q42 151 35 184" fill="none" stroke="#b77c54" stroke-width="17" stroke-linecap="round"/><circle cx="34" cy="187" r="10" fill="#b77c54"/></g>
+    <g class="arm-right"><path d="M125 145Q157 151 164 180" fill="none" stroke="#b77c54" stroke-width="17" stroke-linecap="round"/><circle cx="166" cy="184" r="10" fill="#b77c54"/></g>
+    <path d="M85 164h30M81 179h38M78 194h44" stroke="#f0cc72" stroke-width="4"/>
+   </svg>
+  </div><div class="card-body"><span class="tag">පොළොන්නරු යුගය</span><h3>පළමුවන විජයබාහු රජතුමා</h3><p class="muted">චෝළ බලයෙන් රට මුදාගෙන සිංහල රාජ්‍ය බලය නැවත ස්ථාපිත කළ රජු ලෙස ප්‍රකටය.</p></div></article>
+ </div>
+ <p class="note" style="text-align:center;margin-top:20px">සටහන: රජවරුන්ගේ රූප සත්‍ය ඓතිහාසික ඡායාරූප නොව, අධ්‍යාපනික වෙබ් අඩවිය සඳහා නිර්මාණය කළ කලාත්මක රූප වේ. අත් සෙමින් සෙලවෙන animation එකක් ඇතුළත් කර ඇත.</p>
+</div></section>
+
+<section class="section" id="timeline"><div class="wrap">
+ <div class="section-head"><div class="eyebrow">A JOURNEY THROUGH TIME</div><h2>ඉතිහාස කාලරේඛාව</h2><p>ශ්‍රී ලංකාවේ රාජධානි පිළිබඳ කෙටි ගමනක්.</p></div>
+ <div class="timeline">
+  <div class="event"><h3>අනුරාධපුර රාජධානිය</h3><p class="muted">පැරණි ශ්‍රී ලංකා රාජ්‍ය පාලනය, බෞද්ධ උරුමය සහ වාරි තාක්ෂණය.</p></div>
+  <div class="event"><h3>පොළොන්නරු රාජධානිය</h3><p class="muted">වාරිමාර්ග, කලා නිර්මාණ සහ නගර සැලසුම්කරණය.</p></div>
+  <div class="event"><h3>මහනුවර රාජධානිය</h3><p class="muted">උඩරට රාජ්‍ය පාලනය සහ සංස්කෘතික සම්ප්‍රදායන්.</p></div>
+ </div>
+</div></section>
+
+<section class="section" id="live"><div class="wrap">
+ <div class="section-head"><div class="eyebrow">LEARN LIVE</div><h2>සජීවී පන්ති කාමරය</h2><p>ගුරුවරයා ලබාදෙන Zoom සබැඳියෙන් පන්තියට සම්බන්ධ වන්න.</p></div>
+ <div class="panel" style="max-width:650px;margin:auto;text-align:center"><div style="font-size:36px">🔴</div><h3>LIVE CLASS ROOM</h3><p class="muted">Zoom Link එක ලැබුණු පසු මෙහි සම්බන්ධ කරන්න.</p><button class="btn" onclick="joinClass()">JOIN LIVE CLASS</button><p id="liveStatus" class="note">දැනට Zoom Link එකක් එකතු කර නැත.</p></div>
+</div></section>
+
+<section class="section" id="contact"><div class="wrap">
+ <div class="section-head"><div class="eyebrow">GET IN TOUCH</div><h2>පන්ති තොරතුරු</h2></div>
+ <div class="info-grid"><div class="panel"><h3>📍 පන්ති ස්ථානය</h3><p>ඇඹිලිපිටිය Rich Zone ආයතනය</p></div><div class="panel"><h3>☎ විමසීම්</h3><p><a href="tel:0766630708">076 663 0708</a></p></div><div class="panel"><h3>📖 විෂය</h3><p>ඉතිහාසය · 10 / 11 ශ්‍රේණි</p></div></div>
+</div></section>
+</main>
+<footer><div class="wrap">© KINGDOM OF HISTORY · HASHAN DALUWATHTHA<br><span class="note">අධ්‍යාපනික වෙබ් අඩවි ආදර්ශයක්. පාඩම් කරුණු සහ ඓතිහාසික විස්තර ගුරුවරයා විසින් තහවුරු කර යාවත්කාලීන කළ යුතුය.</span></div></footer>
+<script>
+/* Zoom link ලැබුණු පසු පහත හිස් quotes අතර link එක paste කරන්න. */
+const ZOOM_LINK = "";
+function joinClass(){
+ if(!ZOOM_LINK.trim()){alert("Zoom Link එක තවම එකතු කර නැහැ. ගුරුවරයාගෙන් ලබාගත් පසු ZOOM_LINK යාවත්කාලීන කරන්න.");return;}
+ window.open(ZOOM_LINK,"_blank","noopener");
+}
+</script>
+</body>
+</html>
